@@ -1,0 +1,4 @@
+result_id,scoped_metric_id,metric_name,scope_type,scope_key,measured_at,commit_sha,commit_relevance,value_numeric,value_text,status
+1,1,line_coverage,module,mdd,2026-07-06T19:03:22Z,89ed977d5a01589fb7f90e51166cc15927a30c95,baseline apos criacao do pacote mdd,86.79,,ok
+2,2,branch_coverage,module,mdd,2026-07-06T19:03:24Z,89ed977d5a01589fb7f90e51166cc15927a30c95,baseline apos criacao do pacote mdd,84.03,,
+3,3,test_count,module,mdd,2026-07-06T19:03:25Z,89ed977d5a01589fb7f90e51166cc15927a30c95,baseline apos criacao do pacote mdd,13.0,,

@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "tags": [
+    {
+      "tag_name": "pre_merge",
+      "tag_category": "lifecycle",
+      "description": "Measured before merging a change (PR/branch check).",
+      "status": "canonical"
+    },
+    {
+      "tag_name": "post_merge",
+      "tag_category": "lifecycle",
+      "description": "Measured right after a merge into the main development branch.",
+      "status": "canonical"
+    },
+    {
+      "tag_name": "nightly",
+      "tag_category": "lifecycle",
+      "description": "Measured on a scheduled (e.g. nightly) automation run.",
+      "status": "canonical"
+    },
+    {
+      "tag_name": "release",
+      "tag_category": "lifecycle",
+      "description": "Measured as part of a release / deploy checklist.",
+      "status": "canonical"
+    },
+    {
+      "tag_name": "ad_hoc",
+      "tag_category": "lifecycle",
+      "description": "Measured manually, outside any automation cadence.",
+      "status": "canonical"
+    },
+    {
+      "tag_name": "developers",
+      "tag_category": "audience",
+      "description": "Primarily consumed by developers working on the codebase.",
+      "status": "canonical"
+    },
+    {
+      "tag_name": "maintainers",
+      "tag_category": "audience",
+      "description": "Primarily consumed by whoever owns long-term project health.",
+      "status": "canonical"
+    },
+    {
+      "tag_name": "stakeholders",
+      "tag_category": "audience",
+      "description": "Primarily consumed by non-technical stakeholders (reports, dashboards).",
+      "status": "canonical"
+    }
+  ]
+}

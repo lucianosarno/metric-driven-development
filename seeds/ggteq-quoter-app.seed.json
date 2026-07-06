@@ -1,0 +1,151 @@
+{
+  "schema_version": 1,
+  "metrics": [
+    {
+      "name": "line_coverage",
+      "measure_unit": "%",
+      "description": "Percentage of executable lines exercised by the automated test suite.",
+      "measure_command": "python -m mdd.measures line_coverage",
+      "metric_source_url": "https://coverage.readthedocs.io/",
+      "value_type": "numeric",
+      "default_direction": "higher_is_better",
+      "aggregation": "percentage",
+      "quality_domain": "tests_coverage",
+      "tag_names": [
+        "pre_merge",
+        "developers"
+      ]
+    },
+    {
+      "name": "branch_coverage",
+      "measure_unit": "%",
+      "description": "Percentage of code branches (if/else paths) exercised by tests.",
+      "measure_command": "python -m mdd.measures branch_coverage",
+      "value_type": "numeric",
+      "default_direction": "higher_is_better",
+      "aggregation": "percentage",
+      "quality_domain": "tests_coverage",
+      "tag_names": [
+        "pre_merge",
+        "developers"
+      ]
+    },
+    {
+      "name": "quote_calculation_test_pass_rate",
+      "measure_unit": "%",
+      "description": "% of business-rule test cases for quote calculation passing. The quote engine is the core business logic and deserves its own comparable series.",
+      "value_type": "numeric",
+      "default_direction": "higher_is_better",
+      "aggregation": "percentage",
+      "quality_domain": "test_quality",
+      "tag_names": [
+        "pre_merge",
+        "stakeholders"
+      ]
+    },
+    {
+      "name": "avg_cyclomatic_complexity",
+      "measure_unit": "complexity points",
+      "description": "Average cyclomatic complexity (independent execution paths per function).",
+      "measure_command": "python -m mdd.measures avg_cyclomatic_complexity",
+      "metric_source_url": "https://radon.readthedocs.io/en/latest/intro.html#cyclomatic-complexity",
+      "value_type": "numeric",
+      "default_direction": "lower_is_better",
+      "aggregation": "average",
+      "quality_domain": "code_complexity",
+      "tag_names": [
+        "nightly",
+        "maintainers"
+      ]
+    },
+    {
+      "name": "p95_quote_response_time",
+      "measure_unit": "ms",
+      "description": "95th percentile response time for generating a quote (95% of requests are faster than this).",
+      "value_type": "numeric",
+      "default_direction": "lower_is_better",
+      "aggregation": "absolute",
+      "quality_domain": "performance",
+      "tag_names": [
+        "release",
+        "stakeholders"
+      ]
+    }
+  ],
+  "scopes": [
+    {
+      "scope_type": "repository",
+      "scope_key": "ggteq-quoter-app",
+      "display_name": "ggteq-quoter-app (whole repo)"
+    },
+    {
+      "scope_type": "module",
+      "scope_key": "quote_engine",
+      "display_name": "Quote calculation engine"
+    }
+  ],
+  "scoped_metrics": [
+    {
+      "metric_name": "line_coverage",
+      "scope_ref": {
+        "scope_type": "repository",
+        "scope_key": "ggteq-quoter-app"
+      }
+    },
+    {
+      "metric_name": "branch_coverage",
+      "scope_ref": {
+        "scope_type": "module",
+        "scope_key": "quote_engine"
+      },
+      "display_name": "Branch coverage of the quote engine"
+    },
+    {
+      "metric_name": "quote_calculation_test_pass_rate",
+      "scope_ref": {
+        "scope_type": "module",
+        "scope_key": "quote_engine"
+      }
+    },
+    {
+      "metric_name": "avg_cyclomatic_complexity",
+      "scope_ref": {
+        "scope_type": "module",
+        "scope_key": "quote_engine"
+      }
+    },
+    {
+      "metric_name": "p95_quote_response_time",
+      "scope_ref": {
+        "scope_type": "repository",
+        "scope_key": "ggteq-quoter-app"
+      }
+    }
+  ],
+  "targets": [
+    {
+      "scoped_metric_ref": {
+        "metric_name": "quote_calculation_test_pass_rate",
+        "scope_ref": {
+          "scope_type": "module",
+          "scope_key": "quote_engine"
+        }
+      },
+      "minimum": 100,
+      "expected_direction": "higher_is_better",
+      "explanation": "Wrong quotes cost money directly; business rules must always pass."
+    },
+    {
+      "scoped_metric_ref": {
+        "metric_name": "branch_coverage",
+        "scope_ref": {
+          "scope_type": "module",
+          "scope_key": "quote_engine"
+        }
+      },
+      "minimum": 85,
+      "expected_direction": "higher_is_better",
+      "explanation": "Pricing logic is branch-heavy; every rule path should be tested."
+    }
+  ]
+}

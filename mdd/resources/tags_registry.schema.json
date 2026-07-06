@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ggteq.local/schemas/metrics/tags_registry.v1.json",
+  "title": "Metrics Tags Registry",
+  "type": "object",
+  "required": ["schema_version", "tags"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "type": "integer",
+      "const": 1
+    },
+    "tags": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/tag" },
+      "uniqueItems": true
+    }
+  },
+  "$defs": {
+    "tag": {
+      "type": "object",
+      "required": ["tag_name", "tag_category", "status"],
+      "additionalProperties": false,
+      "properties": {
+        "tag_name": {
+          "type": "string",
+          "pattern": "^[a-z0-9_]+$"
+        },
+        "tag_category": {
+          "type": "string",
+          "enum": ["domain", "lifecycle", "audience"]
+        },
+        "description": { "type": "string" },
+        "status": {
+          "type": "string",
+          "enum": ["canonical", "proposed", "deprecated"]
+        }
+      }
+    }
+  }
+}
