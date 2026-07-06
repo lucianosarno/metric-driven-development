@@ -1,0 +1,4 @@
+metric_id,name,measure_unit,description,measure_command,metric_source_url,value_type,default_direction,aggregation,quality_domain
+1,line_coverage,%,Percentage of executable lines exercised by the automated test suite.,python -m mdd.measures line_coverage,https://coverage.readthedocs.io/,numeric,higher_is_better,percentage,tests_coverage
+2,branch_coverage,%,Percentage of code branches (if/else paths) exercised by tests.,python -m mdd.measures branch_coverage,,numeric,higher_is_better,percentage,tests_coverage
+3,test_count,tests,Total number of automated tests collected by pytest.,python -m mdd.measures test_count,,numeric,higher_is_better,count,test_quality

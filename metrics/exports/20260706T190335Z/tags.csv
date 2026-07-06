@@ -1,0 +1,9 @@
+tag_id,tag_name,tag_category,description,status
+1,pre_merge,lifecycle,Measured before merging a change (PR/branch check).,canonical
+2,post_merge,lifecycle,Measured right after a merge into the main development branch.,canonical
+3,nightly,lifecycle,Measured on a scheduled (e.g. nightly) automation run.,canonical
+4,release,lifecycle,Measured as part of a release / deploy checklist.,canonical
+5,ad_hoc,lifecycle,"Measured manually, outside any automation cadence.",canonical
+6,developers,audience,Primarily consumed by developers working on the codebase.,canonical
+7,maintainers,audience,Primarily consumed by whoever owns long-term project health.,canonical
+8,stakeholders,audience,"Primarily consumed by non-technical stakeholders (reports, dashboards).",canonical

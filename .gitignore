@@ -13,6 +13,7 @@ dist/
 .coverage
 htmlcov/
 coverage.xml
+coverage.json
 
 # MDD runtime artifacts of THIS repo (dogfooding).
 # The sqlite db and CSV exports ARE meant to be committed in adopting repos;
