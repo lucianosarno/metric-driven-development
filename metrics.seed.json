@@ -1,0 +1,148 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://ggteq.local/schemas/metrics/seed_bundle.v1.json",
+    "title": "Metrics Seed Bundle",
+    "type": "object",
+    "required": ["schema_version", "metrics", "scopes", "scoped_metrics"],
+    "additionalProperties": false,
+    "properties": {
+      "schema_version": { "type": "integer", "const": 1 },
+      "tags": {
+        "type": "array",
+        "items": { "$ref": "tags_registry.v1.json#/$defs/tag" }
+      },
+      "metrics": {
+        "type": "array",
+        "items": { "$ref": "#/$defs/metric" }
+      },
+      "scopes": {
+        "type": "array",
+        "items": { "$ref": "#/$defs/scope" }
+      },
+      "scoped_metrics": {
+        "type": "array",
+        "items": { "$ref": "#/$defs/scoped_metric" }
+      },
+      "targets": {
+        "type": "array",
+        "items": { "$ref": "#/$defs/target" }
+      },
+      "results": {
+        "type": "array",
+        "items": { "$ref": "#/$defs/result" }
+      }
+    },
+    "$defs": {
+      "metric": {
+        "type": "object",
+        "required": [
+          "name", "measure_unit", "value_type",
+          "default_direction", "aggregation", "quality_domain"
+        ],
+        "properties": {
+          "name": { "type": "string", "minLength": 1 },
+          "measure_unit": { "type": "string", "minLength": 1 },
+          "description": { "type": "string" },
+          "measure_command": { "type": "string" },
+          "metric_source_url": { "type": "string", "format": "uri" },
+          "value_type": {
+            "enum": ["numeric", "boolean", "ordinal", "categorical"]
+          },
+          "default_direction": {
+            "enum": ["higher_is_better", "lower_is_better", "in_range", "neutral"]
+          },
+          "aggregation": {
+            "enum": ["absolute", "ratio", "percentage", "count", "average"]
+          },
+          "quality_domain": {
+            "enum": [
+              "tests_coverage", "test_quality", "code_complexity",
+              "maintainability", "reliability", "security", "performance",
+              "idempotency", "data_quality", "documentation", "ci_health"
+            ]
+          },
+          "tag_names": {
+            "type": "array",
+            "items": { "type": "string", "pattern": "^[a-z0-9_]+$" },
+            "maxItems": 3
+          }
+        }
+      },
+      "scope": {
+        "type": "object",
+        "required": ["scope_type", "scope_key"],
+        "properties": {
+          "scope_type": {
+            "enum": ["repository", "module", "file", "pipeline_step", "test_suite", "other"]
+          },
+          "scope_key": { "type": "string", "minLength": 1 },
+          "display_name": { "type": "string" }
+        }
+      },
+      "scoped_metric": {
+        "type": "object",
+        "required": ["metric_name", "scope_ref"],
+        "properties": {
+          "metric_name": { "type": "string" },
+          "scope_ref": {
+            "type": "object",
+            "required": ["scope_type", "scope_key"],
+            "properties": {
+              "scope_type": { "type": "string" },
+              "scope_key": { "type": "string" }
+            }
+          },
+          "display_name": { "type": "string" },
+          "tag_names": {
+            "type": "array",
+            "items": { "type": "string", "pattern": "^[a-z0-9_]+$" }
+          }
+        }
+      },
+      "target": {
+        "type": "object",
+        "required": ["scoped_metric_ref"],
+        "properties": {
+          "scoped_metric_ref": {
+            "type": "object",
+            "required": ["metric_name", "scope_ref"],
+            "properties": {
+              "metric_name": { "type": "string" },
+              "scope_ref": {
+                "type": "object",
+                "required": ["scope_type", "scope_key"]
+              }
+            }
+          },
+          "minimum": { "type": "number" },
+          "maximum": { "type": "number" },
+          "expected_direction": {
+            "enum": ["higher_is_better", "lower_is_better", "in_range", "neutral"]
+          },
+          "explanation": { "type": "string" },
+          "target_source_url": { "type": "string", "format": "uri" },
+          "effective_from": { "type": "string", "format": "date-time" }
+        }
+      },
+      "result": {
+        "type": "object",
+        "required": ["scoped_metric_ref", "measured_at"],
+        "properties": {
+          "scoped_metric_ref": {
+            "type": "object",
+            "required": ["metric_name", "scope_ref"]
+          },
+          "measured_at": { "type": "string", "format": "date-time" },
+          "commit_sha": { "type": "string", "pattern": "^[0-9a-f]{7,40}$" },
+          "commit_relevance": { "type": "string" },
+          "value_numeric": { "type": "number" },
+          "value_text": { "type": "string" },
+          "status": { "enum": ["ok", "warn", "fail"] }
+        },
+        "anyOf": [
+          { "required": ["value_numeric"] },
+          { "required": ["value_text"] }
+        ]
+      }
+    }
+  }
