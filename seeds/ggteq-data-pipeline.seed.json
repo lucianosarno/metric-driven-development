@@ -1,0 +1,175 @@
+{
+  "schema_version": 1,
+  "metrics": [
+    {
+      "name": "line_coverage",
+      "measure_unit": "%",
+      "description": "Percentage of executable lines exercised by the automated test suite.",
+      "measure_command": "python -m mdd.measures line_coverage",
+      "metric_source_url": "https://coverage.readthedocs.io/",
+      "value_type": "numeric",
+      "default_direction": "higher_is_better",
+      "aggregation": "percentage",
+      "quality_domain": "tests_coverage",
+      "tag_names": [
+        "pre_merge",
+        "developers"
+      ]
+    },
+    {
+      "name": "branch_coverage",
+      "measure_unit": "%",
+      "description": "Percentage of code branches (if/else paths) exercised by tests.",
+      "measure_command": "python -m mdd.measures branch_coverage",
+      "value_type": "numeric",
+      "default_direction": "higher_is_better",
+      "aggregation": "percentage",
+      "quality_domain": "tests_coverage",
+      "tag_names": [
+        "pre_merge",
+        "developers"
+      ]
+    },
+    {
+      "name": "pipeline_run_success_rate",
+      "measure_unit": "%",
+      "description": "Percentage of successful end-to-end pipeline runs over the measurement window. Recorded by the pipeline scheduler/automation.",
+      "value_type": "numeric",
+      "default_direction": "higher_is_better",
+      "aggregation": "percentage",
+      "quality_domain": "reliability",
+      "tag_names": [
+        "nightly",
+        "maintainers"
+      ]
+    },
+    {
+      "name": "pipeline_step_idempotency_rate",
+      "measure_unit": "%",
+      "description": "% of pipeline steps whose rerun produces the same final state (idempotency test scenarios passing).",
+      "value_type": "numeric",
+      "default_direction": "higher_is_better",
+      "aggregation": "percentage",
+      "quality_domain": "idempotency",
+      "tag_names": [
+        "pre_merge",
+        "maintainers"
+      ]
+    },
+    {
+      "name": "data_freshness_lag",
+      "measure_unit": "hours",
+      "description": "Hours between source data availability and processed data availability at the pipeline output.",
+      "value_type": "numeric",
+      "default_direction": "lower_is_better",
+      "aggregation": "average",
+      "quality_domain": "data_quality",
+      "tag_names": [
+        "nightly",
+        "stakeholders"
+      ]
+    },
+    {
+      "name": "avg_cyclomatic_complexity",
+      "measure_unit": "complexity points",
+      "description": "Average cyclomatic complexity (independent execution paths per function). Lower = simpler, more testable transforms.",
+      "measure_command": "python -m mdd.measures avg_cyclomatic_complexity",
+      "metric_source_url": "https://radon.readthedocs.io/en/latest/intro.html#cyclomatic-complexity",
+      "value_type": "numeric",
+      "default_direction": "lower_is_better",
+      "aggregation": "average",
+      "quality_domain": "code_complexity",
+      "tag_names": [
+        "nightly",
+        "maintainers"
+      ]
+    }
+  ],
+  "scopes": [
+    {
+      "scope_type": "repository",
+      "scope_key": "ggteq-data-pipeline",
+      "display_name": "ggteq-data-pipeline (whole repo)"
+    },
+    {
+      "scope_type": "pipeline_step",
+      "scope_key": "transform",
+      "display_name": "Step: transform raw data"
+    },
+    {
+      "scope_type": "pipeline_step",
+      "scope_key": "publish",
+      "display_name": "Step: publish processed outputs"
+    }
+  ],
+  "scoped_metrics": [
+    {
+      "metric_name": "line_coverage",
+      "scope_ref": {
+        "scope_type": "repository",
+        "scope_key": "ggteq-data-pipeline"
+      }
+    },
+    {
+      "metric_name": "branch_coverage",
+      "scope_ref": {
+        "scope_type": "repository",
+        "scope_key": "ggteq-data-pipeline"
+      }
+    },
+    {
+      "metric_name": "avg_cyclomatic_complexity",
+      "scope_ref": {
+        "scope_type": "repository",
+        "scope_key": "ggteq-data-pipeline"
+      }
+    },
+    {
+      "metric_name": "pipeline_run_success_rate",
+      "scope_ref": {
+        "scope_type": "repository",
+        "scope_key": "ggteq-data-pipeline"
+      }
+    },
+    {
+      "metric_name": "pipeline_step_idempotency_rate",
+      "scope_ref": {
+        "scope_type": "pipeline_step",
+        "scope_key": "transform"
+      }
+    },
+    {
+      "metric_name": "data_freshness_lag",
+      "scope_ref": {
+        "scope_type": "pipeline_step",
+        "scope_key": "publish"
+      }
+    }
+  ],
+  "targets": [
+    {
+      "scoped_metric_ref": {
+        "metric_name": "pipeline_run_success_rate",
+        "scope_ref": {
+          "scope_type": "repository",
+          "scope_key": "ggteq-data-pipeline"
+        }
+      },
+      "minimum": 95,
+      "expected_direction": "higher_is_better",
+      "explanation": "Below 95% means reruns/firefighting dominate operations."
+    },
+    {
+      "scoped_metric_ref": {
+        "metric_name": "pipeline_step_idempotency_rate",
+        "scope_ref": {
+          "scope_type": "pipeline_step",
+          "scope_key": "transform"
+        }
+      },
+      "minimum": 100,
+      "expected_direction": "higher_is_better",
+      "explanation": "Transform reruns must be safe by design."
+    }
+  ]
+}

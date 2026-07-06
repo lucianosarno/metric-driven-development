@@ -1,1 +1,20 @@
 additional_projects_examples.md
+
+# Python
+__pycache__/
+*.pyc
+*.egg-info/
+build/
+dist/
+.venv/
+
+# Test / coverage artifacts
+.pytest_cache/
+.coverage
+htmlcov/
+coverage.xml
+
+# MDD runtime artifacts of THIS repo (dogfooding).
+# The sqlite db and CSV exports ARE meant to be committed in adopting repos;
+# here we commit them too, but logs stay out.
+metrics/logs/

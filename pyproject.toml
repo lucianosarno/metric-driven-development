@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mdd"
+version = "0.1.0"
+description = "Metric-Driven Development: local, verifiable quality metrics per repository (ISO/IEC 15939-style Measurement Information Model on SQLite)"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = []
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8",
+    "pytest-cov>=5",
+]
+
+[project.scripts]
+mdd = "mdd.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["mdd*"]
+
+[tool.setuptools.package-data]
+mdd = ["resources/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

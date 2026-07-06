@@ -1,0 +1,115 @@
+{
+  "schema_version": 1,
+  "metrics": [
+    {
+      "name": "line_coverage",
+      "measure_unit": "%",
+      "description": "Percentage of executable lines exercised by the automated test suite.",
+      "measure_command": "python -m mdd.measures line_coverage",
+      "metric_source_url": "https://coverage.readthedocs.io/",
+      "value_type": "numeric",
+      "default_direction": "higher_is_better",
+      "aggregation": "percentage",
+      "quality_domain": "tests_coverage",
+      "tag_names": [
+        "pre_merge",
+        "developers"
+      ]
+    },
+    {
+      "name": "branch_coverage",
+      "measure_unit": "%",
+      "description": "Percentage of code branches (if/else paths) exercised by tests.",
+      "measure_command": "python -m mdd.measures branch_coverage",
+      "metric_source_url": "https://coverage.readthedocs.io/en/latest/branch.html",
+      "value_type": "numeric",
+      "default_direction": "higher_is_better",
+      "aggregation": "percentage",
+      "quality_domain": "tests_coverage",
+      "tag_names": [
+        "pre_merge",
+        "developers"
+      ]
+    },
+    {
+      "name": "avg_cyclomatic_complexity",
+      "measure_unit": "complexity points",
+      "description": "Average cyclomatic complexity (number of independent execution paths) across the codebase. Lower = simpler code.",
+      "measure_command": "python -m mdd.measures avg_cyclomatic_complexity",
+      "metric_source_url": "https://radon.readthedocs.io/en/latest/intro.html#cyclomatic-complexity",
+      "value_type": "numeric",
+      "default_direction": "lower_is_better",
+      "aggregation": "average",
+      "quality_domain": "code_complexity",
+      "tag_names": [
+        "nightly",
+        "maintainers"
+      ]
+    },
+    {
+      "name": "test_count",
+      "measure_unit": "tests",
+      "description": "Total number of automated tests collected.",
+      "measure_command": "python -m mdd.measures test_count",
+      "value_type": "numeric",
+      "default_direction": "higher_is_better",
+      "aggregation": "count",
+      "quality_domain": "test_quality",
+      "tag_names": [
+        "pre_merge",
+        "developers"
+      ]
+    }
+  ],
+  "scopes": [
+    {
+      "scope_type": "repository",
+      "scope_key": "REPLACE_WITH_REPO_NAME",
+      "display_name": "Whole repository"
+    }
+  ],
+  "scoped_metrics": [
+    {
+      "metric_name": "line_coverage",
+      "scope_ref": {
+        "scope_type": "repository",
+        "scope_key": "REPLACE_WITH_REPO_NAME"
+      }
+    },
+    {
+      "metric_name": "branch_coverage",
+      "scope_ref": {
+        "scope_type": "repository",
+        "scope_key": "REPLACE_WITH_REPO_NAME"
+      }
+    },
+    {
+      "metric_name": "avg_cyclomatic_complexity",
+      "scope_ref": {
+        "scope_type": "repository",
+        "scope_key": "REPLACE_WITH_REPO_NAME"
+      }
+    },
+    {
+      "metric_name": "test_count",
+      "scope_ref": {
+        "scope_type": "repository",
+        "scope_key": "REPLACE_WITH_REPO_NAME"
+      }
+    }
+  ],
+  "targets": [
+    {
+      "scoped_metric_ref": {
+        "metric_name": "line_coverage",
+        "scope_ref": {
+          "scope_type": "repository",
+          "scope_key": "REPLACE_WITH_REPO_NAME"
+        }
+      },
+      "minimum": 70,
+      "expected_direction": "higher_is_better",
+      "explanation": "Starter gate; raise once the baseline is known."
+    }
+  ]
+}
