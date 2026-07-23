@@ -4,7 +4,7 @@
 -- kept locally in each adopting repository.
 
 PRAGMA foreign_keys = ON;
-PRAGMA user_version = 1;
+PRAGMA user_version = 2;
 
 -- ---------------------------------------------------------------------------
 -- Tags (canonical vocabulary)
@@ -19,14 +19,13 @@ CREATE TABLE tags (
 );
 
 -- ---------------------------------------------------------------------------
--- Metrics (definition / recipe — no scope)
+-- Metrics (reusable definition — no scope or execution recipe)
 -- ---------------------------------------------------------------------------
 CREATE TABLE metrics (
   metric_id          INTEGER PRIMARY KEY,
   name               TEXT    NOT NULL UNIQUE,
   measure_unit       TEXT    NOT NULL,
   description        TEXT,
-  measure_command    TEXT,
   metric_source_url  TEXT,
   value_type         TEXT    NOT NULL
                              CHECK (value_type IN ('numeric', 'boolean', 'ordinal', 'categorical')),
@@ -82,6 +81,7 @@ CREATE TABLE scoped_metrics (
   metric_id        INTEGER NOT NULL REFERENCES metrics(metric_id) ON DELETE RESTRICT,
   scope_id         INTEGER NOT NULL REFERENCES scopes(scope_id) ON DELETE RESTRICT,
   display_name     TEXT,
+  measure_command  TEXT,
   UNIQUE (metric_id, scope_id)
 );
 
