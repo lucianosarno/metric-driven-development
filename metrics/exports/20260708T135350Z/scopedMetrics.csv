@@ -1,0 +1,4 @@
+scoped_metric_id,metric_id,metric_name,scope_id,scope_type,scope_key,display_name,measure_command
+1,1,line_coverage,1,module,mdd,,python -m mdd.measures line_coverage
+2,2,branch_coverage,1,module,mdd,,python -m mdd.measures branch_coverage
+3,3,test_count,1,module,mdd,,python -m mdd.measures test_count

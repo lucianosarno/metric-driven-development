@@ -1,0 +1,10 @@
+result_id,scoped_metric_id,metric_name,scope_type,scope_key,measured_at,commit_sha,commit_relevance,value_numeric,value_text,status
+1,1,line_coverage,module,mdd,2026-07-06T19:03:22Z,89ed977d5a01589fb7f90e51166cc15927a30c95,baseline apos criacao do pacote mdd,86.79,,ok
+2,2,branch_coverage,module,mdd,2026-07-06T19:03:24Z,89ed977d5a01589fb7f90e51166cc15927a30c95,baseline apos criacao do pacote mdd,84.03,,
+3,3,test_count,module,mdd,2026-07-06T19:03:25Z,89ed977d5a01589fb7f90e51166cc15927a30c95,baseline apos criacao do pacote mdd,13.0,,
+4,3,test_count,module,mdd,2026-07-08T13:52:54Z,865e12fab1fd92343bab6a8cbab85afdf302ddf7,measure_command moved from metrics to scoped_metrics,15.0,,
+5,1,line_coverage,module,mdd,2026-07-08T13:52:58Z,865e12fab1fd92343bab6a8cbab85afdf302ddf7,measure_command moved from metrics to scoped_metrics,88.04,,ok
+6,2,branch_coverage,module,mdd,2026-07-08T13:53:00Z,865e12fab1fd92343bab6a8cbab85afdf302ddf7,measure_command moved from metrics to scoped_metrics,85.14,,
+7,3,test_count,module,mdd,2026-07-08T13:53:43Z,865e12fab1fd92343bab6a8cbab85afdf302ddf7,final verification after scoped measure_command migration,15.0,,
+8,1,line_coverage,module,mdd,2026-07-08T13:53:46Z,865e12fab1fd92343bab6a8cbab85afdf302ddf7,final verification after scoped measure_command migration,88.04,,ok
+9,2,branch_coverage,module,mdd,2026-07-08T13:53:49Z,865e12fab1fd92343bab6a8cbab85afdf302ddf7,final verification after scoped measure_command migration,85.14,,

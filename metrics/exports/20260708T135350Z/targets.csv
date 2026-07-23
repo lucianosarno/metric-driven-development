@@ -1,0 +1,2 @@
+target_id,scoped_metric_id,minimum,maximum,expected_direction,explanation,target_source_url,effective_from,effective_to
+1,1,75.0,,higher_is_better,The tooling that guards quality must itself be well tested.,,2026-07-06T19:03:11Z,
