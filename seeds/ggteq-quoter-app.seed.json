@@ -5,7 +5,6 @@
       "name": "line_coverage",
       "measure_unit": "%",
       "description": "Percentage of executable lines exercised by the automated test suite.",
-      "measure_command": "python -m mdd.measures line_coverage",
       "metric_source_url": "https://coverage.readthedocs.io/",
       "value_type": "numeric",
       "default_direction": "higher_is_better",
@@ -20,7 +19,6 @@
       "name": "branch_coverage",
       "measure_unit": "%",
       "description": "Percentage of code branches (if/else paths) exercised by tests.",
-      "measure_command": "python -m mdd.measures branch_coverage",
       "value_type": "numeric",
       "default_direction": "higher_is_better",
       "aggregation": "percentage",
@@ -47,7 +45,6 @@
       "name": "avg_cyclomatic_complexity",
       "measure_unit": "complexity points",
       "description": "Average cyclomatic complexity (independent execution paths per function).",
-      "measure_command": "python -m mdd.measures avg_cyclomatic_complexity",
       "metric_source_url": "https://radon.readthedocs.io/en/latest/intro.html#cyclomatic-complexity",
       "value_type": "numeric",
       "default_direction": "lower_is_better",
@@ -90,7 +87,8 @@
       "scope_ref": {
         "scope_type": "repository",
         "scope_key": "ggteq-quoter-app"
-      }
+      },
+      "measure_command": "python -m mdd.measures line_coverage"
     },
     {
       "metric_name": "branch_coverage",
@@ -98,7 +96,8 @@
         "scope_type": "module",
         "scope_key": "quote_engine"
       },
-      "display_name": "Branch coverage of the quote engine"
+      "display_name": "Branch coverage of the quote engine",
+      "measure_command": "python -m mdd.measures branch_coverage"
     },
     {
       "metric_name": "quote_calculation_test_pass_rate",
@@ -112,7 +111,8 @@
       "scope_ref": {
         "scope_type": "module",
         "scope_key": "quote_engine"
-      }
+      },
+      "measure_command": "python -m mdd.measures avg_cyclomatic_complexity"
     },
     {
       "metric_name": "p95_quote_response_time",

@@ -5,7 +5,6 @@
       "name": "line_coverage",
       "measure_unit": "%",
       "description": "Percentage of executable lines exercised by the automated test suite.",
-      "measure_command": "python -m mdd.measures line_coverage",
       "metric_source_url": "https://coverage.readthedocs.io/",
       "value_type": "numeric",
       "default_direction": "higher_is_better",
@@ -17,7 +16,6 @@
       "name": "branch_coverage",
       "measure_unit": "%",
       "description": "Percentage of code branches (if/else paths) exercised by tests.",
-      "measure_command": "python -m mdd.measures branch_coverage",
       "value_type": "numeric",
       "default_direction": "higher_is_better",
       "aggregation": "percentage",
@@ -28,7 +26,6 @@
       "name": "test_count",
       "measure_unit": "tests",
       "description": "Total number of automated tests collected by pytest.",
-      "measure_command": "python -m mdd.measures test_count",
       "value_type": "numeric",
       "default_direction": "higher_is_better",
       "aggregation": "count",
@@ -46,15 +43,18 @@
   "scoped_metrics": [
     {
       "metric_name": "line_coverage",
-      "scope_ref": { "scope_type": "module", "scope_key": "mdd" }
+      "scope_ref": { "scope_type": "module", "scope_key": "mdd" },
+      "measure_command": "python -m mdd.measures line_coverage"
     },
     {
       "metric_name": "branch_coverage",
-      "scope_ref": { "scope_type": "module", "scope_key": "mdd" }
+      "scope_ref": { "scope_type": "module", "scope_key": "mdd" },
+      "measure_command": "python -m mdd.measures branch_coverage"
     },
     {
       "metric_name": "test_count",
-      "scope_ref": { "scope_type": "module", "scope_key": "mdd" }
+      "scope_ref": { "scope_type": "module", "scope_key": "mdd" },
+      "measure_command": "python -m mdd.measures test_count"
     }
   ],
   "targets": [
