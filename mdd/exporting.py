@@ -23,7 +23,8 @@ EXPORT_QUERIES = {
     "scopes": "SELECT * FROM scopes ORDER BY scope_id",
     "scopedMetrics": """
         SELECT sm.scoped_metric_id, sm.metric_id, m.name AS metric_name,
-               sm.scope_id, s.scope_type, s.scope_key, sm.display_name
+               sm.scope_id, s.scope_type, s.scope_key, sm.display_name,
+               sm.measure_command
         FROM scoped_metrics sm
         JOIN metrics m ON m.metric_id = sm.metric_id
         JOIN scopes s ON s.scope_id = sm.scope_id

@@ -1,6 +1,6 @@
 """Built-in, cross-platform measure producers.
 
-Usage (as a metric's measure_command):
+Usage (as a scoped metric's measure_command):
     python -m mdd.measures line_coverage
     python -m mdd.measures branch_coverage
     python -m mdd.measures test_count

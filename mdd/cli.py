@@ -7,7 +7,7 @@ Commands:
   init     Create <repo>/metrics/ with metrics_db.sqlite, config and default tags
   seed     Load a seed bundle JSON (metrics, scopes, targets...) idempotently
   record   Record one result for a scoped metric
-  measure  Run a metric's measure_command and record its output as a result
+  measure  Run a scoped metric's measure_command and record its output as a result
   report   Show latest value vs previous vs target for every scoped metric
   export   Dump all tables to timestamped CSVs under metrics/exports/
 """
@@ -62,7 +62,7 @@ def build_parser() -> argparse.ArgumentParser:
                           help="Why this commit matters to this metric")
 
     p_measure = sub.add_parser(
-        "measure", help="Run a metric's measure_command and record the result")
+        "measure", help="Run a scoped metric's measure_command and record the result")
     p_measure.add_argument("--metric", required=True)
     p_measure.add_argument("--scope-type", required=True,
                            choices=["repository", "module", "file",
@@ -111,7 +111,9 @@ def main(argv: list[str] | None = None) -> int:
 def _open(metrics_path: Path):
     config = load_config(metrics_path)
     setup_logging(config)
-    return config, db.connect(config.db_path)
+    conn = db.connect(config.db_path)
+    db.migrate(conn)
+    return config, conn
 
 
 def _cmd_init(metrics_path: Path, project: str | None, quiet: bool = False) -> int:
@@ -184,7 +186,7 @@ def _cmd_measure(metrics_path: Path, args) -> int:
     config, conn = _open(metrics_path)
     try:
         value = recording.run_measure_command(
-            conn, args.metric, config.repo_root,
+            conn, args.metric, args.scope_type, args.scope_key, config.repo_root,
             timeout_seconds=config.measure_timeout_seconds,
         )
         commit = args.commit or recording.current_commit_sha(config.repo_root)

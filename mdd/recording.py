@@ -86,18 +86,33 @@ def record_result(
 def run_measure_command(
     conn: sqlite3.Connection,
     metric_name: str,
+    scope_type: str,
+    scope_key: str,
     repo_root,
     timeout_seconds: int = 600,
 ) -> str:
-    """Run the metric's measure_command; its stdout (last non-empty line) is the value."""
+    """Run the scoped metric's measure_command; last non-empty stdout line is the value."""
     row = conn.execute(
-        "SELECT measure_command FROM metrics WHERE name = ?", (metric_name,)
+        """
+        SELECT sm.measure_command
+        FROM scoped_metrics sm
+        JOIN metrics m ON m.metric_id = sm.metric_id
+        JOIN scopes s ON s.scope_id = sm.scope_id
+        WHERE m.name = ? AND s.scope_type = ? AND s.scope_key = ?
+        """,
+        (metric_name, scope_type, scope_key),
     ).fetchone()
     if row is None:
-        raise RecordError(f"Unknown metric: {metric_name}")
+        raise RecordError(
+            f"No scoped metric for metric='{metric_name}' scope={scope_type}:{scope_key}. "
+            "Seed it first (mdd seed) or check the names."
+        )
     command = row["measure_command"]
     if not command:
-        raise RecordError(f"Metric '{metric_name}' has no measure_command defined")
+        raise RecordError(
+            f"Scoped metric '{metric_name}' @ {scope_type}:{scope_key} "
+            "has no measure_command defined"
+        )
 
     completed = subprocess.run(
         command, shell=True, cwd=repo_root,
