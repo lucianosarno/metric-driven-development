@@ -73,13 +73,12 @@ def _upsert_metric(conn, metric: dict, stat: dict) -> None:
         cursor = conn.execute(
             """
             INSERT INTO metrics
-              (name, measure_unit, description, measure_command, metric_source_url,
+              (name, measure_unit, description, metric_source_url,
                value_type, default_direction, aggregation, quality_domain)
-            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?)
             """,
             (metric["name"], metric["measure_unit"], metric.get("description"),
-             metric.get("measure_command"), metric.get("metric_source_url"),
-             metric["value_type"], metric["default_direction"],
+             metric.get("metric_source_url"), metric["value_type"], metric["default_direction"],
              metric["aggregation"], metric["quality_domain"]),
         )
         metric_id = cursor.lastrowid
@@ -116,10 +115,22 @@ def _upsert_scoped_metric(conn, scoped: dict, stat: dict) -> None:
     if existing is not None:
         stat["skipped"] += 1
         scoped_metric_id = existing
+        conn.execute(
+            """
+            UPDATE scoped_metrics
+            SET display_name = COALESCE(?, display_name),
+                measure_command = COALESCE(?, measure_command)
+            WHERE scoped_metric_id = ?
+            """,
+            (scoped.get("display_name"), scoped.get("measure_command"), scoped_metric_id),
+        )
     else:
         cursor = conn.execute(
-            "INSERT INTO scoped_metrics (metric_id, scope_id, display_name) VALUES (?, ?, ?)",
-            (metric_id, scope_id, scoped.get("display_name")),
+            """
+            INSERT INTO scoped_metrics (metric_id, scope_id, display_name, measure_command)
+            VALUES (?, ?, ?, ?)
+            """,
+            (metric_id, scope_id, scoped.get("display_name"), scoped.get("measure_command")),
         )
         scoped_metric_id = cursor.lastrowid
         stat["inserted"] += 1
