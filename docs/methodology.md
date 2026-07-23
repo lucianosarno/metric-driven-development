@@ -33,20 +33,22 @@ a decision based on the number, don't add it.
 
 ```
 tags ──────────┐
-metrics ───────┤            (definition: WHAT and HOW to measure — no scope)
+metrics ───────┤            (definition: WHAT the number means — no scope)
 scopes ────────┤            (identity: WHERE it is measured)
-scoped_metrics ┤            (metric × scope = ONE comparable time series)
+scoped_metrics ┤            (metric × scope + HOW to measure = ONE comparable time series)
 targets ───────┤            (thresholds per scoped metric, versioned over time)
 results ───────┘            (measurements: value + timestamp + commit)
 ```
 
 **Technical rules:**
 
-- `metrics` = reusable measurement definition (unit, direction, recipe). Never contains a scope.
+- `metrics` = reusable measurement definition (unit, direction, quality domain). Never
+  contains a scope or command.
 - `scopes` = stable target identity (`scope_type` + `scope_key`): a repository, module,
   file, pipeline step or test suite.
 - `scoped_metrics` = the ONLY entity that accumulates `results`. Two results are
-  comparable if and only if they belong to the same scoped metric.
+  comparable if and only if they belong to the same scoped metric. The scoped metric
+  owns the `measure_command`, because the command must match that exact scope.
 - `targets` are versioned: closing a target (`effective_to`) and opening a new one
   preserves the history of *what the quality gate was at each point in time*.
 - `results.status` (ok/warn/fail) is derived from the target active at `measured_at`.

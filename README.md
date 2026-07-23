@@ -12,7 +12,8 @@ measurements". The methodology is not invented here: metric selection follows
 **GQM** (Goal → Question → Metric) and quality domains align with **ISO/IEC 25010**
 (the standard quality model: reliability, maintainability, performance...).
 What IS ours is the thin tooling layer: scoped metrics as comparable time series,
-commit relevance, versioned targets, and a reproducible `measure_command` per metric.
+commit relevance, versioned targets, and a reproducible `measure_command` per scoped
+metric.
 
 **Practical view.** Instead of "tests pass / tests fail", every project gets a small
 ledger answering: *what do we measure, why, what was the number last week, what is it
@@ -70,7 +71,7 @@ In each **adopting** repo, MDD creates and maintains:
 | `mdd init [--project NAME]` | Create `metrics/` with the SQLite db, config and default tags. Idempotent. |
 | `mdd seed BUNDLE.json` | Load metrics/scopes/targets from a seed bundle. Idempotent (natural keys). |
 | `mdd record --metric M --scope-type T --scope-key K --value V [--commit SHA] [--relevance TEXT]` | Store one measurement. Status (ok/fail) is derived from the active target. Commit defaults to git HEAD. |
-| `mdd measure --metric M --scope-type T --scope-key K` | Run the metric's `measure_command`, take the last stdout line as the value, and record it. |
+| `mdd measure --metric M --scope-type T --scope-key K` | Run that scoped metric's `measure_command`, take the last stdout line as the value, and record it. |
 | `mdd report` | Per scoped metric: latest value, previous value, trend, target. |
 | `mdd export` | Dump all tables to `metrics/exports/{timestamp}/*.csv`. |
 

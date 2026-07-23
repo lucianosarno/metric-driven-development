@@ -59,7 +59,7 @@ mdd report
 mdd export
 ```
 
-- `measure` runs the metric's stored `measure_command` and records the output.
+- `measure` runs the scoped metric's stored `measure_command` and records the output.
 - `record` is for values produced elsewhere (your pipeline's own telemetry, manual counts).
 - The first record of each series is the **baseline** — later results are judged against it.
 
@@ -70,7 +70,7 @@ Minimum viable cadence:
 - **Pre-merge / end of task:** re-measure the metrics affected by the change, with
   `--relevance` explaining why the commit matters to that metric.
 - **After merge to develop:** `mdd export` so the CSVs stay in sync.
-- **Optionally in CI:** a job that runs `mdd measure` for every metric that has a
+- **Optionally in CI:** a job that runs `mdd measure` for every scoped metric that has a
   `measure_command` and fails the build when `report` shows `FAIL` against a target.
 
 ## Step 6 — Teach the AI agents
@@ -101,4 +101,4 @@ On every task:
 | `No metrics database at .../metrics` | Run `mdd init` first (or pass `--metrics-dir`). |
 | `No scoped metric for metric=... scope=...` | The seed wasn't loaded, or scope key differs. Check `mdd report` for existing series. |
 | `Unknown tag: ...` | Add the tag to `metrics/tags_registry.json`, re-run `mdd init`, then seed again. |
-| `measure_command failed` | Run the command manually from the repo root; the last stdout line must be the value. |
+| `measure_command failed` | Run that scoped metric's command manually from the repo root; the last stdout line must be the value. |
