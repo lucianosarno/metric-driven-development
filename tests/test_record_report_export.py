@@ -93,14 +93,32 @@ def test_cli_default_run_initializes_and_reports(tmp_path, capsys):
 
 def test_measure_command_runs_and_records(metrics_path):
     conn = seeded_conn(metrics_path)
-    conn.execute(
-        "UPDATE metrics SET measure_command = ? WHERE name = 'line_coverage'",
-        ('python -c "print(76.5)"',),
-    )
-    conn.commit()
-    value = recording.run_measure_command(conn, "line_coverage", metrics_path.parent)
+    value = recording.run_measure_command(
+        conn, "line_coverage", "repository", "sample-repo", metrics_path.parent)
     outcome = recording.record_result(
         conn, "line_coverage", "repository", "sample-repo", value)
     conn.close()
     assert value == "76.5"
     assert outcome["status"] == "ok"
+
+
+def test_measure_command_is_scoped(metrics_path):
+    conn = seeded_conn(metrics_path)
+    bundle = copy.deepcopy(SAMPLE_BUNDLE)
+    bundle["scopes"] = [{"scope_type": "repository", "scope_key": "other-repo"}]
+    bundle["scoped_metrics"][0]["scope_ref"] = {
+        "scope_type": "repository",
+        "scope_key": "other-repo",
+    }
+    bundle["scoped_metrics"][0]["measure_command"] = 'python -c "print(82.0)"'
+    bundle["targets"] = []
+    seeding.load_seed_bundle(conn, bundle)
+
+    first = recording.run_measure_command(
+        conn, "line_coverage", "repository", "sample-repo", metrics_path.parent)
+    second = recording.run_measure_command(
+        conn, "line_coverage", "repository", "other-repo", metrics_path.parent)
+    conn.close()
+
+    assert first == "76.5"
+    assert second == "82.0"

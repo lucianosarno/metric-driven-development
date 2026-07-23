@@ -1,5 +1,6 @@
 import copy
 import json
+import sqlite3
 
 from conftest import SAMPLE_BUNDLE
 
@@ -78,10 +79,72 @@ def test_seed_unknown_tag_fails(metrics_path):
     assert raised
 
 
-def test_seed_ggteq_bundles_load(metrics_path, request):
+def test_seed_bundles_load(metrics_path, request):
     seeds_dir = request.config.rootpath / "seeds"
     conn = db.connect(metrics_path / "metrics_db.sqlite")
-    for seed_file in sorted(seeds_dir.glob("ggteq-*.seed.json")):
+    for seed_file in sorted(seeds_dir.glob("*.seed.json")):
         stats = seeding.load_seed_file(conn, seed_file)
         assert stats["scoped_metrics"]["inserted"] > 0, seed_file.name
     conn.close()
+
+
+def test_migration_moves_measure_command_to_scoped_metrics(tmp_path):
+    db_path = tmp_path / "metrics_db.sqlite"
+    raw = sqlite3.connect(db_path)
+    raw.executescript(
+        """
+        PRAGMA user_version = 1;
+        CREATE TABLE metrics (
+          metric_id INTEGER PRIMARY KEY,
+          name TEXT NOT NULL UNIQUE,
+          measure_unit TEXT NOT NULL,
+          description TEXT,
+          measure_command TEXT,
+          metric_source_url TEXT,
+          value_type TEXT NOT NULL,
+          default_direction TEXT NOT NULL,
+          aggregation TEXT NOT NULL,
+          quality_domain TEXT NOT NULL
+        );
+        CREATE TABLE scopes (
+          scope_id INTEGER PRIMARY KEY,
+          scope_type TEXT NOT NULL,
+          scope_key TEXT NOT NULL,
+          display_name TEXT,
+          UNIQUE (scope_type, scope_key)
+        );
+        CREATE TABLE scoped_metrics (
+          scoped_metric_id INTEGER PRIMARY KEY,
+          metric_id INTEGER NOT NULL,
+          scope_id INTEGER NOT NULL,
+          display_name TEXT,
+          UNIQUE (metric_id, scope_id)
+        );
+        INSERT INTO metrics
+          (metric_id, name, measure_unit, measure_command, value_type,
+           default_direction, aggregation, quality_domain)
+        VALUES
+          (1, 'line_coverage', '%', 'python -m mdd.measures line_coverage',
+           'numeric', 'higher_is_better', 'percentage', 'tests_coverage');
+        INSERT INTO scopes (scope_id, scope_type, scope_key)
+        VALUES (1, 'module', 'mdd');
+        INSERT INTO scoped_metrics (scoped_metric_id, metric_id, scope_id)
+        VALUES (1, 1, 1);
+        """
+    )
+    raw.close()
+
+    conn = db.connect(db_path)
+    db.migrate(conn)
+    metric_columns = {
+        row["name"] for row in conn.execute("PRAGMA table_info(metrics)")
+    }
+    scoped = conn.execute(
+        "SELECT measure_command FROM scoped_metrics WHERE scoped_metric_id = 1"
+    ).fetchone()
+    version = db.schema_version(conn)
+    conn.close()
+
+    assert "measure_command" not in metric_columns
+    assert scoped["measure_command"] == "python -m mdd.measures line_coverage"
+    assert version == db.SCHEMA_VERSION

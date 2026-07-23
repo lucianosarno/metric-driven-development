@@ -37,6 +37,7 @@ SAMPLE_BUNDLE = {
         {
             "metric_name": "line_coverage",
             "scope_ref": {"scope_type": "repository", "scope_key": "sample-repo"},
+            "measure_command": 'python -c "print(76.5)"',
         }
     ],
     "targets": [
